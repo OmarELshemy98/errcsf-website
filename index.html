@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Errcsf</title>
+    <link rel="icon" href="images/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Fonts: Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        roboto: ["Roboto", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+
+<body class="font-roboto">
+    <section id="home" class="min-h-screen py-8 px-4 relative overflow-hidden"
+        style="background-image: url('images/Group23.png'); background-size: cover; background-position: center;">
+        <!-- Top Navigation Bar -->
+        <div class="fixed min-h-[32px] top-0 left-0 right-0 bg-white z-50 ">
+            <div class="mx-[6%] hidden lg:flex justify-end items-center py-2 space-x-6 text-sm">
+                <span id="userName"></span>
+
+                <button id="loginTitle" class=" text-gray-600 hover:text-green-500 transition-colors"
+                    onclick="showForm('login')">Login</button>
+
+                <span class="text-gray-300">|</span>
+                <button id="logoutTitle"
+                    class="hidden text-gray-600 hover:text-green-500 transition-colors">Logout</button>
+                <button id="registerTitle" class="text-gray-600 hover:text-green-500 transition-colors"
+                    onclick="showForm('register')">Register</button>
+                <span class="text-gray-300">|</span>
+                <button class="text-gray-600 hover:text-green-500 transition-colors">العربية</button>
+            </div>
+        </div>
+
+        <!-- Login Form (Hidden by Default) -->
+        <div id="form-container"
+            class="fixed  top-0 left-0 right-0 p-[10%] h-[100vh] w-[100vw] bg-[#324E95] opacity-95 z-[60] shadow-lg transform -translate-y-full transition-transform duration-500">
+            <div class="relative max-w-md mx-auto">
+                <button onclick="hideForm('login')"
+                    class="absolute  lg:top-[0px] top-[-20px] right-[0px] lg:right-[-250px] text-white text-[2rem] hover:text-white">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+                <h2 class="text-2xl text-white font-bold mb-6">Login</h2>
+                <form">
+                    <div class="mb-4">
+                        <!-- <label for="email" class="block text-sm font-medium text-gray-700">Email</label> -->
+                        <input type="email" id="LoginEmail" required
+                            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+                            placeholder="Add your Username or Email">
+
+                    </div>
+                    <div class="mb-4">
+                        <!-- <label for="password" class="block text-sm font-medium text-gray-700">Password</label> -->
+                        <input type="password" id="LoginPassword" required
+                            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+                            placeholder="Add your Password">
+                    </div>
+                    <button id="loginButton" type="submit"
+                        class="w-full bg-[#F2FF00] text-black py-2 px-4 ">Submit</button>
+                    </form>
+            </div>
+        </div>
+
+        <!-- Registration Wizard Form (Hidden by Default) -->
+        <div id="register-form-container"
+            class="fixed px-6  top-0 left-0 right-0 bg-[#1E3DA0] h-[100vh] opacity-95 z-[60] shadow-lg transform -translate-y-full transition-transform duration-500">
+            <div class="relative max-w-md mx-auto pt-[10%]">
+                <!-- Close Button -->
+                <button onclick="hideForm('register')"
+                    class="absolute top-[50px] lg:top-[100px] right-[0px] lg:right-[-250px] text-white text-[2rem] ">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+
+                <!-- Wizard Steps -->
+                <div id="step-1" class="step">
+                    <h2 class="text-2xl text-white font-bold mb-6">Subscribe</h2>
+                    <form>
+                        <div class="mb-4">
+                            <label for="firstName" class="block text-sm font-medium text-white">Basic
+                                Information</label>
+                            <div class="flex items-center gap-2">
+                                <input required type="text" id="firstName"
+                                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+                                    placeholder="Add First Name">
+                                <i class="fa-solid fa-asterisk text-[#F2FF00]"></i>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex items-center gap-2">
+                                <input required type="text" id="middelName"
+                                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+                                    placeholder="Add Middle Name">
+                                <i class="fa-solid fa-asterisk text-[#F2FF00]"></i>
+                            </div>
+
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex items-center gap-2">
+                                <input required type="text" id="lastName"
+                                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+                                    placeholder="Add last Name">
+                                <i class="fa-solid fa-asterisk text-[#F2FF00]"></i>
+
+                            </div>
+
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex items-center gap-2">
+                                <input required type="date" id="date"
+                                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+                                    placeholder="Add Middle Name">
+                                <i class="fa-solid fa-asterisk text-[#F2FF00]"></i>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex items-center gap-2">
+                                <select id="gender" required
+                                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+                                    placeholder="Gender" name="gender" id="gender">
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                                <i class="fa-solid fa-asterisk text-[#F2FF00]"></i>
+
+                            </div>
+                        </div>
+                        <div class="flex justify-end pe-6">
+                            <button type="button" onclick="nextStep(2)"
+                                class=" bg-[#F2FF00] text-black py-1 px-8 text-right">Next
+                                Step</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="step-2" class="step hidden">
+                    <h2 class="text-2xl text-white font-bold mb-6">Subscribe</h2>
+                    <form>
+                        <div class="mb-4">
+                            <label for="PhoneNumber" class="block text-sm font-medium text-white">Contact
+                                Information</label>
+                            <div class="flex items-center gap-2">
+                                <input required type="phone" id="PhoneNumber"
+                                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+                                    placeholder="Phone Number">
+                                <i class="fa-solid fa-asterisk text-[#F2FF00]"></i>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex items-center gap-2">
+                                <input required type="email" id="email"
+                                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+                                    placeholder="Email">
+                                <i class="fa-solid fa-asterisk text-[#F2FF00]"></i>
+                            </div>
+
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex items-center gap-2">
+                                <input type="phone" id="emergencyPhoneNumber"
+                                    class="mt-1 me-5 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+                                    placeholder="Emergency Phone Number ">
+
+                            </div>
+
+                        </div>
+                        <div class="flex justify-between gap-4 pe-6">
+                            <button type="button" onclick="prevStep(1)"
+                                class="text-center bg-transparent text-white border border-white py-1 flex-1 ">Back</button>
+                            <button type="button" onclick="nextStep(3)"
+                                class=" text-center bg-[#F2FF00] text-black py-1 flex-1">Next
+                                Step</button>
+
+                        </div>
+                    </form>
+                </div>
+                <div id="step-3" class="step hidden">
+                    <h2 class="text-2xl text-white font-bold mb-6">Subscribe</h2>
+                    <form>
+                        <div class="mb-4">
+                            <label for="firstName" class="block text-sm font-medium text-white">Nationality & Address
+                            </label>
+                            <div class="flex items-center gap-2">
+                                <select required id="country"
+                                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm">
+                                    <option value="">Select Country</option>
+                                    <option value="Egypt">Egypt</option>
+                                    <option value="Saudi Arabia">Saudi Arabia</option>
+                                    <option value="UAE">UAE</option>
+                                    <option value="Kuwait">Kuwait</option>
+                                    <option value="Bahrain">Bahrain</option>
+                                    <option value="Qatar">Qatar</option>
+                                    <option value="Oman">Oman</option>
+                                    <option value="Jordan">Jordan</option>
+                                    <option value="Lebanon">Lebanon</option>
+                                    <option value="Palestine">Palestine</option>
+                                    <option value="Iraq">Iraq</option>
+                                    <option value="Syria">Syria</option>
+                                    <option value="Yemen">Yemen</option>
+                                    <option value="Morocco">Morocco</option>
+                                    <option value="Algeria">Algeria</option>
+                                    <option value="Tunisia">Tunisia</option>
+                                    <option value="Libya">Libya</option>
+                                    <option value="Sudan">Sudan</option>
+                                </select>
+
+
+                                </select>
+                                <i class="fa-solid fa-asterisk text-[#F2FF00]"></i>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex items-center gap-2">
+
+                                <select required id="nationality"
+                                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm">
+                                    <option value="">Select Nationality</option>
+                                    <option value="Egyptian">Egyptian</option>
+                                    <option value="Saudi">Saudi</option>
+                                    <option value="UAE">UAE</option>
+                                    <option value="Kuwaiti">Kuwaiti</option>
+                                    <option value="Bahraini">Bahraini</option>
+                                    <option value="Qatari">Qatari</option>
+                                    <option value="Omani">Omani</option>
+                                    <option value="Jordanian">Jordanian</option>
+                                    <option value="Lebanese">Lebanese</option>
+                                    <option value="Palestinian">Palestinian</option>
+                                    <option value="Iraqi">Iraqi</option>
+                                    <option value="Syrian">Syrian</option>
+                                    <option value="Yemeni">Yemeni</option>
+                                    <option value="Moroccan">Moroccan</option>
+                                    <option value="Algerian">Algerian</option>
+                                    <option value="Tunisian">Tunisian</option>
+                                    <option value="Libyan">Libyan</option>
+                                    <option value="Sudanese">Sudanese</option>
+                                </select>
+                                <i class="fa-solid fa-asterisk text-[#F2FF00]"></i>
+                            </div>
+
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex items-center gap-2">
+                                <input required type="text" id="address"
+                                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+                                    placeholder="Add your Address ">
+                                <i class="fa-solid fa-asterisk text-[#F2FF00]"></i>
+
+                            </div>
+
+                        </div>
+                        <div class="flex justify-between gap-4 pe-6">
+                            <button type="button" onclick="prevStep(2)"
+                                class="text-center bg-transparent text-white border border-white py-1 flex-1 ">Back</button>
+                            <button type="button" onclick="nextStep(4)"
+                                class=" text-center bg-[#F2FF00] text-black py-1 flex-1">Next
+                                Step</button>
+
+                        </div>
+                    </form>
+                </div>
+                <div id="step-4" class="step hidden">
+                    <h2 class="text-2xl text-white font-bold mb-6">Subscribe</h2>
+                    <form>
+                        <div class="mb-4 w-full">
+                            <label for="photo" class="block text-sm font-medium text-white">Photo
+                            </label>
+                            <div class="flex items-center  gap-2 w-full">
+                                <div class="flex items-center flex-1">
+                                    <label for="photo"
+                                        class="flex flex-col items-center justify-center w-full h-[300px] gap-2 cursor-pointer bg-white  px-4 py-12 rounded-md border border-gray-300 hover:bg-gray-50">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="76" height="76"
+                                            viewBox="0 0 76 76" fill="none">
+                                            <path
+                                                d="M7.125 11.875H11.875V14.25C10.4025 14.25 8.57138 14.25 7.125 14.25V11.875Z"
+                                                fill="#F76D57" />
+                                            <path
+                                                d="M71.25 16.625C71.25 16.625 61.75 16.625 60.5625 16.625C59.375 16.625 58.2338 15.9755 57.3479 15.0896C56.4621 14.2037 51.1694 8.91101 50.2692 8.01089C49.3691 7.11076 48.0938 7.12501 48.0938 7.12501H27.9062C27.9062 7.12501 26.5941 7.14876 25.7581 7.98358C24.9221 8.81839 19.4584 14.2833 18.6521 15.0896C17.8457 15.8959 16.625 16.625 15.4375 16.625C14.25 16.625 4.75 16.625 4.75 16.625C3.439 16.625 2.375 17.689 2.375 19V33.25H18.8729C22.3725 26.2176 29.6127 21.375 38 21.375C46.3873 21.375 53.6275 26.2176 57.1271 33.25H73.625V19C73.625 17.689 72.561 16.625 71.25 16.625Z"
+                                                fill="#36DAFB" />
+                                            <path
+                                                d="M59.375 42.75C59.375 54.5549 49.8049 64.125 38 64.125C26.1951 64.125 16.625 54.5549 16.625 42.75C16.625 40.2479 17.0774 37.8563 17.8671 35.625H2.375V66.5C2.375 67.811 3.439 68.875 4.75 68.875H71.25C72.561 68.875 73.625 67.811 73.625 66.5V35.625H58.1329C58.9226 37.8563 59.375 40.2479 59.375 42.75Z"
+                                                fill="#36DAFB" />
+                                            <path
+                                                d="M38 57C45.8701 57 52.25 50.6201 52.25 42.75C52.25 34.8799 45.8701 28.5 38 28.5C30.1299 28.5 23.75 34.8799 23.75 42.75C23.75 50.6201 30.1299 57 38 57Z"
+                                                fill="#F2FF00" />
+                                            <path
+                                                d="M38 59.375C47.1817 59.375 54.625 51.9317 54.625 42.75C54.625 33.5683 47.1817 26.125 38 26.125C28.8183 26.125 21.375 33.5683 21.375 42.75C21.375 51.9317 28.8183 59.375 38 59.375ZM38 28.5C45.8696 28.5 52.25 34.8804 52.25 42.75C52.25 50.6196 45.8696 57 38 57C30.1304 57 23.75 50.6196 23.75 42.75C23.75 34.8804 30.1304 28.5 38 28.5Z"
+                                                fill="#6B7780" />
+                                            <path
+                                                d="M71.25 14.25C71.25 14.25 62.9375 14.25 61.75 14.25C60.5625 14.25 59.8714 14.2548 58.4333 12.8167C56.9953 11.3786 51.8569 6.24031 51.8569 6.24031C51.6337 6.01706 50.2669 4.75 48.6875 4.75C47.1081 4.75 29.0379 4.75 27.3125 4.75C25.5871 4.75 24.3461 6.03725 24.1229 6.25931C24.1229 6.25931 18.9858 11.3964 17.5667 12.8155C16.1476 14.2346 15.4589 14.25 14.25 14.25V10.6875C14.25 10.0308 13.7192 9.5 13.0625 9.5H5.9375C5.28081 9.5 4.75 10.0308 4.75 10.6875V14.25C2.12444 14.25 0 16.3744 0 19V66.5C0 69.1256 2.12444 71.25 4.75 71.25H71.25C73.8756 71.25 76 69.1256 76 66.5V19C76 16.3744 73.8756 14.25 71.25 14.25ZM7.125 11.875H11.875V14.25C10.4025 14.25 8.57137 14.25 7.125 14.25V11.875ZM4.75 16.625C4.75 16.625 14.25 16.625 15.4375 16.625C16.625 16.625 17.8446 15.8971 18.6521 15.0896C19.4596 14.2821 24.9233 8.81839 25.7581 7.98358C26.5929 7.14876 27.9062 7.12501 27.9062 7.12501H48.0938C48.0938 7.12501 49.3691 7.11076 50.2692 8.01089C51.1694 8.91101 56.4621 14.2037 57.3479 15.0896C58.2338 15.9755 59.375 16.625 60.5625 16.625C61.75 16.625 71.25 16.625 71.25 16.625C72.561 16.625 73.625 17.689 73.625 19V33.25H57.1271C53.6275 26.2176 46.3873 21.375 38 21.375C29.6127 21.375 22.3725 26.2176 18.8729 33.25H2.375V19C2.375 17.689 3.439 16.625 4.75 16.625ZM38 23.75C48.4939 23.75 57 32.2561 57 42.75C57 53.2451 48.4939 61.75 38 61.75C27.5061 61.75 19 53.2451 19 42.75C19 32.2561 27.5061 23.75 38 23.75ZM71.25 68.875H4.75C3.439 68.875 2.375 67.811 2.375 66.5V35.625H17.8671C17.0774 37.8563 16.625 40.2479 16.625 42.75C16.625 54.5549 26.1951 64.125 38 64.125C49.8049 64.125 59.375 54.5549 59.375 42.75C59.375 40.2479 58.9226 37.8563 58.1329 35.625H73.625V66.5C73.625 67.811 72.561 68.875 71.25 68.875Z"
+                                                fill="#6B7780" />
+                                            <path
+                                                d="M38 35.625C41.9342 35.625 45.125 38.8158 45.125 42.75C45.125 43.4067 45.6558 43.9375 46.3125 43.9375C46.9692 43.9375 47.5 43.4067 47.5 42.75C47.5 37.5036 43.2464 33.25 38 33.25C37.3433 33.25 36.8125 33.7808 36.8125 34.4375C36.8125 35.0942 37.3433 35.625 38 35.625Z"
+                                                fill="#6B7780" />
+                                            <path
+                                                d="M38 23.75C27.5061 23.75 19 32.2561 19 42.75C19 53.2451 27.5061 61.75 38 61.75C48.4939 61.75 57 53.2451 57 42.75C57 32.2561 48.4939 23.75 38 23.75ZM38 59.375C28.8182 59.375 21.375 51.9317 21.375 42.75C21.375 33.5682 28.8182 26.125 38 26.125C47.1817 26.125 54.625 33.5682 54.625 42.75C54.625 51.9317 47.1817 59.375 38 59.375Z"
+                                                fill="white" />
+                                            <path opacity="0.2"
+                                                d="M4.75 16.625C4.75 16.625 14.25 16.625 15.4375 16.625C16.625 16.625 17.8446 15.8971 18.6521 15.0896C19.4596 14.2821 24.9233 8.81839 25.7581 7.98358C26.5929 7.14876 27.9062 7.12501 27.9062 7.12501H48.0938C48.0938 7.12501 49.3691 7.11076 50.2692 8.01089C51.1694 8.91101 56.4621 14.2037 57.3479 15.0896C58.2338 15.9755 59.375 16.625 60.5625 16.625C61.75 16.625 71.25 16.625 71.25 16.625C72.561 16.625 73.625 17.689 73.625 19V33.25H57.1271C53.6275 26.2176 46.3873 21.375 38 21.375C29.6127 21.375 22.3725 26.2176 18.8729 33.25H2.375V19C2.375 17.689 3.439 16.625 4.75 16.625Z"
+                                                fill="#231F20" />
+                                            <path
+                                                d="M65.3125 28.5C67.2802 28.5 68.875 26.904 68.875 24.9375C68.875 22.971 67.2802 21.375 65.3125 21.375C63.3448 21.375 61.75 22.971 61.75 24.9375C61.75 26.904 63.3448 28.5 65.3125 28.5ZM65.3125 23.75C65.9692 23.75 66.5 24.2808 66.5 24.9375C66.5 25.5942 65.9692 26.125 65.3125 26.125C64.6558 26.125 64.125 25.5942 64.125 24.9375C64.125 24.2808 64.6558 23.75 65.3125 23.75Z"
+                                                fill="#6B7780" />
+                                            <path
+                                                d="M65.3125 26.125C65.9683 26.125 66.5 25.5933 66.5 24.9375C66.5 24.2817 65.9683 23.75 65.3125 23.75C64.6567 23.75 64.125 24.2817 64.125 24.9375C64.125 25.5933 64.6567 26.125 65.3125 26.125Z"
+                                                fill="#F2FF00" />
+                                        </svg>
+                                        <span id="file-name"
+                                            class="text-black border-2 border-[#585858] p-6 rounded-[10px]">Upload
+                                            Photo from
+                                            device</span>
+                                    </label>
+                                    <input required type="file" id="photo" class="hidden" accept="image/*"
+                                        onchange="document.getElementById('file-name').textContent = this.files[0].name">
+                                </div>
+
+                                <i class="fa-solid fa-asterisk text-[#F2FF00]"></i>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between gap-4 pe-6">
+                            <button type="button" onclick="prevStep(3)"
+                                class="text-center bg-transparent text-white border border-white py-1 flex-1 ">Back</button>
+                            <button type="button" onclick="nextStep(5)"
+                                class=" text-center bg-[#F2FF00] text-black py-1 flex-1">Next
+                                Step</button>
+
+                        </div>
+                    </form>
+                </div>
+
+                <div id="step-5" class="step hidden">
+                    <h2 class="text-2xl font-bold mb-6 text-white">Subscribe</h2>
+                    <form>
+                        <div class="mb-4">
+                            <label for="firstName" class="block text-sm font-medium text-white">Set Password</label>
+                            <div class="flex items-center gap-2">
+                                <input type="password" id="password"
+                                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+                                    placeholder="Enter Password">
+                                <i class="fa-solid fa-asterisk text-[#F2FF00]"></i>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex items-center gap-2">
+                                <input type="password" id="confirmPassword"
+                                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+                                    placeholder="Confirm Password">
+                                <i class="fa-solid fa-asterisk text-[#F2FF00]"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="flex flex-col gap-2 mb-8 ">
+                            <p class="text-white font-bold">Password must contains:</p>
+                            <div class="flex flex-col gap-2">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-check text-green-400"></i>
+                                    <p class="text-white">Password must contain special character.</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-check text-green-400"></i>
+                                    <p class="text-white">Password must has more than 8 characters.</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-xmark text-[#FF0000]"></i>
+                                    <p class="text-white">Password must not used before</p>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between gap-4 pe-6">
+                            <button type="button" onclick="prevStep(4)"
+                                class="text-center bg-transparent text-white border border-white py-1 flex-1 ">Back</button>
+                            <button id="registerButton" type="button"
+                                class=" text-center bg-[#F2FF00] text-black py-1 flex-1">Finish & Save</button>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav id="main-nav" class="fixed top-[32px] left-0 right-0  z-50 ">
+            <div class="mx-[6%] flex gap-56 items-center justify-between ">
+                <!-- Left Navigation -->
+                <button id="menu-toggle" class="lg:hidden py-2">
+                    <i class="fa-solid fa-bars text-white py-4 text-[1.5rem] menu-icon"></i>
+                    <i class="fa-solid fa-times text-white py-4 text-[1.5rem] close-icon hidden"></i>
+                </button>
+
+                <div class="hidden lg:flex flex-1 items-center  justify-between py-4 text-white">
+                    <a href="#home" class="relative group">
+                        <span class="block py-2 border-b-2 border-green-400">Home</span>
+                        <span
+                            class="absolute bottom-0 left-0 w-full h-0.5 bg-[#F2FF00] transform scale-x-100 group-hover:scale-x-100 transition-transform"></span>
+                    </a>
+                    <a href="#about-us" class="relative group">
+                        <span class="block py-2">About us</span>
+                        <span
+                            class="absolute bottom-0 left-0 w-full h-0.5 bg-[#F2FF00] transform scale-x-0 group-hover:scale-x-100 transition-transform"></span>
+                    </a>
+                    <a href="#activities" class="relative group">
+                        <span class="block py-2">Activities</span>
+                        <span
+                            class="absolute bottom-0 left-0 w-full h-0.5 bg-[#F2FF00] transform scale-x-0 group-hover:scale-x-100 transition-transform"></span>
+                    </a>
+
+                </div>
+
+                <!-- Center Space for Logo -->
+                <div class="fixed top-0 left-1/2 transform -translate-x-1/2 z-[51] h-[150px] p-1 w-[150px] ">
+                    <div id="logo-container" class="bg-white pt-1 rounded-[50%] px-3 pb-3">
+                        <img src="images/logo-removebg-preview.png" alt="Logo" class="w-full h-full object-contain">
+                    </div>
+                </div>
+
+                <!-- Right Navigation -->
+                <div class="hidden lg:flex flex-1 items-center justify-between  text-white">
+                    <a href="#" class="relative group">
+                        <span class="block py-2">Competitions</span>
+                        <span
+                            class="absolute bottom-0 left-0 w-full h-0.5 bg-[#F2FF00] transform scale-x-0 group-hover:scale-x-100 transition-transform"></span>
+                    </a>
+                    <a href="#membership" class="relative group">
+                        <span class="block py-2">Subscription</span>
+                        <span
+                            class="absolute bottom-0 left-0 w-full h-0.5 bg-[#F2FF00] transform scale-x-0 group-hover:scale-x-100 transition-transform"></span>
+                    </a>
+                    <a class="relative group">
+                        <span onclick="showNewsPopup();" class="block py-2">News</span>
+                        <span
+                            class="absolute bottom-0 left-0 w-full h-0.5 bg-[#F2FF00] transform scale-x-0 group-hover:scale-x-100 transition-transform"></span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu"
+                class="lg:hidden fixed top-[80px] left-0 h-[100vh] bg-[#2f5f8a]  w-[100vw]   z-50 transform -translate-x-full transition-transform duration-300">
+                <div class="flex flex-col items-center pt-20 gap-2 text-[1.5rem] w-full">
+                    <a href="#home" class="block py-2 text-white">Home</a>
+                    <a href="#about-us" class="block py-2 text-white">About us</a>
+                    <a href="#activities" class="block py-2 text-white">Activities</a>
+                    <a href="#" class="block py-2 text-white">Competitions</a>
+                    <a href="#" class="block py-2 text-white">Subscription</a>
+                    <a href="#" class="block py-2 text-white">News</a>
+                    <button id="registerTitle2" onclick="document.getElementById('mobile-menu').classList.remove('open');
+                         showForm('register')" class="block py-2 text-white">Register</button>
+                    <button id="loginTitle2" onclick="document.getElementById('mobile-menu').classList.remove('open');   
+                    showForm('login')" class=" block py-2 text-white">Login</button>
+                    <button id="logoutTitle2" onclick="document.getElementById('mobile-menu').classList.remove('open');"
+                        class=" hidden py-2 text-white">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+
+
+        <!-- Adjust top padding to account for both navbars -->
+        <div class="pt-32">
+            <!-- Rest of your content remains the same -->
+
+            <!-- Main Content -->
+            <div class="relative  z-10">
+                <!-- Left Content -->
+                <div
+                    class="lg:flex w-full flex-col lg:ps-[5%] mt-[50%] pt-60 md:pt-0 lg:pt-0 lg:mt-10  text-white space-y-8">
+                    <h1 class=" flex flex-col   text-[4rem] font-bold leading-[55px] ">
+                        <span>Empowering </span>
+                        <span>Future Tech</span>
+                        <span>Leaders</span>
+                    </h1>
+                    <div class="relative inline-block pt-4 ps-2">
+                        <div id="registerNowshadow" class="absolute  top-0 left-2 bg-[#0D2C5166] h-12 w-48 rounded-0">
+                        </div>
+
+                        <button id="registerNow" onclick="showForm('register')"
+                            class="relative bg-[#FFE81E] text-[#194378] px-8 py-2.5  font-bold text-base hover:bg-[#FFE81E]/90 transition-all duration-300">
+                            Register Now
+                        </button>
+                    </div>
+                    <p class="text-[#FFFFFF] text-lg font-light w-full lg:w-[35%]">
+                        Empowering the future with AI and robotics education innovative learning for the next generation
+                        of creators and thinkers
+                    </p>
+
+                </div>
+
+                <!-- Right Content - Robot Illustration (Animated) -->
+                <div
+                    class="absolute top-[-300px] md:top-[-500px] right-[-500px] lg:top-[10px] xl:top-[-80px] lg:right-[0px] lg:w-[58%] xl:w-[900px] h-[50%]">
+                    <div>
+                        <img src="images/header-photo.png" alt="Robot"
+                            class="w-full h-full animate-[scaleFromTopRight_1.5s_ease-out] hover:scale-105 transition-transform duration-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Text -->
+            <div class=" mx-auto mt-20  md:mt-24 lg:mt-32 relative z-10 flex justify-center ">
+                <div class=" backdrop-blur-lg  p-8 max-w-5xl w-full mx-8 mb-16"
+                    style="background: linear-gradient(88deg, rgba(31, 255, 237, 0.20) -2.36%, rgba(24, 255, 174, 0.20) 98.01%);">
+                    <p class="text-white/90 text-lg font-light leading-[22px]">
+                        In a time when the world is witnessing rapid developments in technology and an accelerating
+                        digital transformation, it has become essential to spread awareness of this technology and
+                        increase its significance across various sectors. Additionally, it is crucial to connect young
+                        people with these modern technologies.
+                    </p>
+                    <div class="flex justify-end mt-4 ">
+                        <button
+                            class="bg-white font-light text-black  px-8 py-1 text-[0.9rem] hover:bg-white/90 transition-all duration-300 flex items-center gap-2">
+                            Read more
+
+                        </button>
+                    </div>
+                    <div class="absolute bottom-14 right-0 w-[18px] h-14 bg-[#FF00BB]"></div>
+                </div>
+            </div>
+
+
+    </section>
+    <section id="about-us">
+        <div class="relative flex flex-col mx-[6%] items-center justify-center ">
+            <div class="absolute w-[300px] top-[-80px] left-1/2 transform -translate-x-1/2 h-[500px] ">
+                <!-- Update the img element with object-contain and width styles -->
+                <img src="./images/Group3.png" alt="Robot" class="w-full h-full object-contain md:object-fill">
+            </div>
+            <div
+                class="absolute top-[15px] lg:top-[-15px] left-[2%] lg:left-[20%] transform  bg-[#FF00BB] w-[20px] lg:w-[30px] h-[100px] lg:h-[150px] rotate-[-40deg]">
+            </div>
+            <div
+                class="absolute top-[100px] right-[10%] lg:right-[30%] transform  bg-[#058AFE] w-[30px] lg:w-[40px] h-[80px] lgh-[100px] rotate-[40deg]">
+            </div>
+            <div
+                class="absolute top-[200px] lg:top-[300px] left-0 lg:left-[25%] transform  bg-[#F1FE05] w-[20px] lg:w-[40px] h-[20px] lg:h-[40px] rotate-[-30deg]">
+            </div>
+            <div class="w-full mt-[360px] mb-[280px] md:mb-[250px]">
+                <h2 class="text-[#0A2641] font-light text-[2.5rem] mb-4">About us</h2>
+                <p class="text-[#0A2641] font-light leading-[30px] text-[1.5rem]">
+                    The federation is a pioneering platform aimed at empowering youth in advanced technological fields
+                    such as Robotics, Artificial Intelligence, RC Sports, Unmanned Vehicle, and Programming. By
+                    organizing training events and technological and sports competitions, we strive to enhance youth
+                    skills and motivate them to excel and compete on a global level. We also focus on supporting digital
+                    transformation and strengthening Egypt's position as a regional hub for innovation, contributing to
+                    the realization of Egypt's Vision 2030 and driving sustainable development.
+                </p>
+            </div>
+            <div class="absolute bottom-[-150px] w-full">
+                <div
+                    class="mt-12 xl:h-[280px] sm:bg-[url('./images/mission-background.png')] bg-gradient-to-r from-[#3DD5FF] to-[#00F6FF] bg-cover bg-center bg-no-repeat ps-8 pe-8  sm:pe-2 lg:ps-24 py-4 xl:py-6">
+                    <div class="flex flex-col sm:w-[50%]">
+                        <h2 class=" text-[#0B3541] text-[2rem] mb-1">Mission</h2>
+                        <p class="text-[#0B3541] font-light text-[1rem] leading-[20px] mb-1">Under the supervision and
+                            patronage of the
+                            Ministry
+                            of Youth and Sports, and in collaboration
+                            with
+                            national and international institutions, the federation seeks to lead in developing a
+                            creative
+                            and
+                            innovative digital generation equipped with advanced skills and knowledge in fields such as
+                            robotics,
+                            artificial intelligence, RC sports, unmanned vehicles, and programming.</p>
+                        <div class="w-full text-center mt-4 ">
+                            <button class="px-8 py-1 bg-white text-[#0B3541]">Read More</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden lg:block bg-white h-[30px] w-full"></div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Activities Section -->
+    <section id="activities" class="pt-[200px] bg-[#8bc3e6] main-activities pb-12" id="activities">
+        <div class="mx-[6%] ">
+
+            <h2 class="text-[#0A2641] text-[#0A2641] font-light text-[2.5rem] mb-4">Main Activities</h2>
+            <p class="text-[#0A2641] font-light [1.5rem]">The federation is a pioneering platform aimed at empowering
+                youth in
+                advanced technological fields such
+                as
+                Robotics, Artificial Intelligence, RC Sports, Unmanned Vehicle, and Programming. </p>
+
+            <div class="slider-container">
+                <div class="flex my-12 gap-4 justify-between slider-wrapper">
+                    <div
+                        class="relative bg-[url('./images/Rectangle-17.png')] bg-cover bg-center bg-no-repeat flex-1 min-w-[300px] h-[450px]">
+                        <img src="./images/Mask-group(4).png" alt="arrow-right"
+                            class="absolute bottom-0 right-0 w-full h-auto object-cover z-0">
+                        <div class="absolute inset-0 z-10 flex flex-col justify-start ps-[10%] pe-[25%] py-[20%]">
+                            <h3 class="text-[#361212] text-[2rem]  mb-4">Robotics</h3>
+                            <p class="text-[#361212] text-[1rem] w-[100%] h-24 mb-4">
+                                Annual robotics competitions, details of each competition
+                            </p>
+                            <button class="bg-white text-[#0A2641] px-8 py-2 text-[1rem] w-fit">Read more</button>
+                        </div>
+                    </div>
+                    <div
+                        class="relative bg-[url('./images/Rectangle-18.png')] bg-cover bg-center bg-no-repeat flex-1 min-w-[300px] h-[450px]">
+                        <img src="./images/Mask group(5).png" alt="arrow-right"
+                            class="absolute bottom-0 right-0 w-full h-auto object-cover z-0">
+                        <div class="absolute inset-0 z-10 flex flex-col justify-start ps-[10%] pe-[25%] py-[20%]">
+                            <h3 class="text-[#361212] text-[2rem] mb-4">RC Sports</h3>
+                            <p class="text-[#361212] text-[1rem] w-[100%] h-24 mb-4">
+                                Remote-controlled aircraft and car competitions
+                            </p>
+                            <button class="bg-white text-[#0A2641] px-8 py-2 text-[1rem] w-fit">Read more</button>
+                        </div>
+                    </div>
+                    <div
+                        class="relative bg-[url('./images/ai.png')] bg-cover bg-center bg-no-repeat flex-1 min-w-[300px] h-[450px]">
+                        <div class="absolute inset-0 z-10 flex flex-col justify-start ps-[10%] pe-[25%] py-[20%]">
+                            <h3 class="text-[#361212] text-[2rem] mb-4">Artificial Intelligence</h3>
+                            <p class="text-[#361212] text-[1rem] w-[100%] h-14 mb-4">
+                                <!-- Annual robotics competitions, details of each competition -->
+                            </p>
+                            <button class="bg-white text-[#0A2641] px-8 py-2 text-[1rem] w-fit">Read more</button>
+                        </div>
+
+                    </div>
+                    <div
+                        class="relative bg-[url('./images/Rectangle-20.png')] bg-cover bg-center bg-no-repeat flex-1 min-w-[300px] h-[450px]">
+                        <img src="./images/Mask-group(6).png" alt="arrow-right"
+                            class="absolute bottom-0 right-0 w-full h-auto object-cover z-0">
+                        <div class="absolute inset-0 z-10 flex flex-col justify-start ps-[10%] pe-[25%] py-[20%]">
+                            <h3 class="text-[#361212] text-[2rem] mb-4">Digital Manufacturing</h3>
+                            <p class="text-[#361212] text-[1rem] w-[100%] h-24 mb-4">
+                                3D Printing - Computer Numerical Control - Digital Modeling and Simulation
+                            </p>
+                            <button class="bg-white text-[#0A2641] px-8 py-2 text-[1rem] w-fit">Read more</button>
+                        </div>
+                    </div>
+                    <div
+                        class="relative bg-[url('./images/Maskgroup(4).png')] bg-cover bg-center bg-no-repeat flex-1 min-w-[300px] h-[450px]">
+                        <div class="absolute inset-0 z-10 flex flex-col justify-start ps-[10%] pe-[25%] py-[20%]">
+                            <h3 class="text-[#361212] text-[2rem] mb-4">Unmanned Vehicles</h3>
+                            <p class="text-[#361212] text-[1rem] w-[100%] h-24 mb-4">
+                                Remote-controlled aircraft and car competitions
+                            </p>
+                            <button class="bg-white text-[#0A2641] px-8 py-2 text-[1rem] w-fit">Read more</button>
+                        </div>
+                    </div>
+                    <div
+                        class="relative bg-[url('./images/programming.png')] bg-cover bg-center bg-no-repeat flex-1 min-w-[300px] h-[450px]">
+                        <div class="absolute inset-0 z-10 flex flex-col justify-start ps-[10%] pe-[25%] py-[20%]">
+                            <h3 class="text-[#361212] text-[2rem] mb-4">Programming</h3>
+                            <p class="text-[#361212] text-[1rem] w-[100%] h-14 mb-4">
+                                <!-- Annual robotics competitions, details of each competition -->
+                            </p>
+                            <button class="bg-white text-[#0A2641] px-8 py-2 text-[1rem] w-fit">Read more</button>
+                        </div>
+
+                    </div>
+
+                </div>
+                <!-- Add pagination dots container -->
+                <div class="slider-pagination flex justify-center mt-4 space-x-2">
+                    <!-- Dots will be added dynamically via JS -->
+                </div>
+
+                <!-- Update navigation buttons with chevrons -->
+                <button class="slider-prev z-10">
+                    <i class="fas fa-chevron-left text-3xl"></i>
+                </button>
+                <button class="slider-next z-10">
+                    <i class="fas fa-chevron-right text-3xl"></i>
+                </button>
+            </div>
+        </div>
+
+    </section>
+    <!-- Membership Section -->
+    <section id="membership" class="py-4 sm:py-8 md:py-16 relative mt-6 sm:mt-10 md:mt-20 text-[#2F4E42] px-2 sm:px-4">
+        <div class="container mx-auto px-2 sm:px-4 max-w-7xl">
+            <!-- Credit Card Image -->
+            <div class="absolute -top-10 sm:-top-16 md:-top-32 left-1/2 transform -translate-x-1/2">
+                <img src="images/credit-card-removebg-preview.png" alt="Credit-card-photo"
+                    class="w-[200px] sm:w-[300px] md:w-[500px] transform rotate-[-6deg] z-50 relative">
+            </div>
+
+            <div class="space-y-4 mt-16 sm:mt-20 md:mt-32 mx-2 sm:mx-4 md:mx-12 text-[#2F4E42]">
+                <h2 class="text-2xl md:text-3xl mb-4 md:mb-6">Membership</h2>
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-8 md:w-10  h-4 md:h-5 bg-[#FF00FF]"></div>
+                    <h3 class="text-lg md:text-xl font-medium">Individual Subscription</h3>
+                </div>
+                <p class="text-base md:text-xl max-w-3xl mb-8 md:mb-12 text-[#0A2641] text-[1.5rem]">
+                    Explanation of the benefits members receive (e.g., access to competitions, courses, workshops).
+                </p>
+            </div>
+            <div class="flex justify-center mt-6 md:mt-8">
+                <button
+                    class="bg-[#0A2641] text-white px-12 md:px-24 py-2 md:py-3 text-base md:text-lg font-medium hover:bg-[#0A2641] transition-colors">
+                    JOIN NOW
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Media Section -->
+    <h2 class="text-xl md:text-3xl text-[#2F4E42] my-3 md:my-6 mx-4 md:mx-12">Media</h2>
+    <section class="bg-[#0A2641] text-center py-6 md:py-12">
+        <div class="grid grid-cols-2 gap-4 px-4 md:px-6 lg:px-16">
+            <!-- Image Block -->
+            <div class="relative group overflow-hidden px-[2%] py-[2%] h-40 md:h-64">
+                <!-- Background Image -->
+                <div class="absolute border-2 border-[#FFFFFF] h-[90%] w-[95%] z-10"></div>
+                <div class="absolute inset-0 bg-cover bg-center  transition-transform duration-300 transform group-hover:scale-110"
+                    style="background-image: url('images/media-left.png');">
+                    <div class="absolute inset-2 md:inset-4 bg-transparent  opacity-70 z-10">
+                    </div>
+                </div>
+
+
+                <!-- Button -->
+                <div class="relative flex items-center justify-center h-full flex-col space-y-4 md:space-y-12">
+                    <button><a href="#" class="px-2 py-1 md:px-4 md:py-2 z-10">
+                            <i class="fa-solid fa-plus text-base md:text-2x" style="color: #d9d9d9;"></i>
+                        </a></button>
+                    <!-- Add this right after the opening <body> tag -->
+                    <!-- Move the popup div to be a direct child of body -->
+                    <!-- Update the popup div -->
+                    <div id="mediaPopup"
+                        class="fixed inset-0 min-h-screen bg-[#205392] bg-opacity-95 z-[9999] hidden flex-col items-start p-4 font-inter">
+                        <div class="w-full flex flex-start justify-between mt-8">
+                            <h2 class="text-white text-2xl font-black ml-8 font-inter">Media</h2>
+                            <button onclick="closePopup();"
+                                class=" text-white text-5xl mr-8 font-bold z-10">&times;</button>
+                        </div>
+                        <div class="w-full flex-1 flex flex-col items-center justify-center -mt-16">
+                            <p class="text-white/90 text-center font-black  pb-3">Coming Soon !</p>
+                            <p class="text-white/90  font-light">It will come soon at next event</p>
+                        </div>
+                    </div>
+                    <button onclick="showPopup();"
+                        class="bg-white text-[#031F22] px-3 md:px-8 py-1 md:py-3 text-xs md:text-base font-bold z-10">See
+                        Images</button>
+                    <!-- For the Videos button -->
+
+
+                </div>
+            </div>
+
+            <!-- Video Block -->
+            <div class="relative group overflow-hidden px-[2%] py-[2%] h-40 md:h-64">
+                <div class="absolute border-2 border-[#FFFFFF] h-[90%] w-[95%] z-10"></div>
+
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-300 transform group-hover:scale-110"
+                    style="background-image: url('images/Clapperboard.png');">
+                    <div class="absolute inset-2 md:inset-4 bg-transparent  opacity-70 z-10">
+                    </div>
+                </div>
+
+
+                <!-- Button -->
+                <div class="relative flex items-center justify-center h-full flex-col space-y-4 md:space-y-12">
+                    <button><a href="#" class="px-2 py-1 md:px-4 md:py-2 z-10">
+                            <i class="fa-solid fa-plus text-base md:text-2x" style="color: #d9d9d9;"></i>
+                        </a></button>
+                    <button><a href="#" <button><a href="#" onclick="showPopup(); return false;"
+                                class="bg-white text-[#031F22] px-4 md:px-8 py-1 md:py-3 text-xs md:text-base font-bold z-10">See
+                                Videos</a></button>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer Section -->
+    <!-- Add this div right after your mediaPopup div -->
+    <div id="rulesPopup"
+        class="fixed inset-0 min-h-screen bg-[#205392] bg-opacity-95 z-[9999] hidden flex flex-col font-inter">
+        <div class="rulesPopup-child w-[80%] m-auto h-full flex flex-col">
+            <div class="w-full flex flex-start justify-between py-8 px-8">
+                <h2 class="text-white text-2xl font-black font-inter">Rules & Regulations</h2>
+                <button onclick="closeRulesPopup();" class="text-white text-5xl font-bold z-10">&times;</button>
+            </div>
+            <div class="flex-1 overflow-y-auto px-8">
+                <div class="max-w-4xl w-full h-full text-white space-y-4">
+                    <!-- Content remains the same -->
+                    <p class="text-white/90">• Adherence to the Federation's articles of association, internal
+                        regulations, and the decisions of the General Assembly and Board of Directors, and compliance
+                        with their implementation.</p>
+                    <p class="text-white/90">• Payment of annual fees within the specified time, according to the rules
+                        and conditions in the regulations.</p>
+                    <p class="text-white/90">• Striving to achieve the Federation's objectives and refraining from
+                        actions or practices that may negatively impact its identity or damage its reputation.</p>
+                    <p class="text-white/90">• Respect for principles, values, traditions, and the spirit of fair
+                        competition.</p>
+                    <p class="text-white/90">• Compliance with all duties arising from applying the Federation's terms
+                        and conditions.</p>
+                    <p class="text-white/90">• Observance of public decency while in the Federation.</p>
+                    <p class="text-white/90">• Proactively updating membership information when any changes occur.</p>
+                    <p class="text-white/90">• Active participation in Federation's activities, events, and programs.
+                    </p>
+                    <p class="text-white/90">• Compliance with the licensed venues for Federation activities, subject to
+                        the terms and conditions issued by the Federation, with violators held accountable and penalties
+                        applied as per the regulations.</p>
+                    <p class="text-white/90">• Providing opportunities for all individuals to participate in the
+                        Federation's championships and competitions, according to the approved regulations and rules.
+                        Specific procedures must be followed when participating in external championships without
+                        Federation approval, with the individual assuming the consequences.</p>
+                    <p class="text-white/90">• Responsibility for maintaining and operating the equipment used, and for
+                        any physical or material damage resulting, whether during official competitions, activities,
+                        events, festivals, or other events inside or outside Egypt.</p>
+                    <p class="text-white/90">• Responsibility for any violation of membership terms or misuse.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="TermsPopup"
+        class="fixed inset-0 min-h-screen bg-[#205392] bg-opacity-95 z-[9999] hidden flex flex-col font-inter">
+        <div class="termsPopup-child w-[80%] m-auto h-full flex flex-col">
+            <div class="w-full flex flex-start justify-between py-8 px-8">
+                <h2 class="text-white text-2xl font-black font-inter">Terms & Conditions</h2>
+                <button onclick="closeTermsPopup();" class="text-white text-5xl font-bold z-10">&times;</button>
+            </div>
+            <div class="flex-1 overflow-y-auto px-8">
+                <div class="max-w-4xl w-full h-full text-white space-y-4">
+
+                    <!-- Content remains the same -->
+                    <p class="text-white/90">• Lorem ipsum dolor sit amet consectetur adipisicing elit. Et, totam.</p>
+                    <p class="text-white/90">• Lorem ipsum, dolor sit amet consectetur adipisicing elit. Cupiditate
+                        dolorem quia ad! Cumque, odio porro.</p>
+                    <p class="text-white/90">• Lorem ipsum, dolor sit amet consectetur adipisicing elit. Cumque, omnis.
+                    </p>
+                    <p class="text-white/90">• Lorem ipsum dolor sit amet consectetur, adipisicing elit. Unde, velit.
+                        Culpa nulla nobis voluptates repudiandae!</p>
+                    <p class="text-white/90">• Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat,
+                        aperiam.</p>
+                    <p class="text-white/90">• Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatem
+                        veniam culpa eligendi tempora consequuntur quaerat?</p>
+                    <p class="text-white/90">• Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora,
+                        pariatur?</p>
+                    <p class="text-white/90">• Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nesciunt,
+                        debitis beatae hic voluptate distinctio asperiores!</p>
+                    <p class="text-white/90">• Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolor autem
+                        nesciunt enim nam illum similique.</p>
+                    <p class="text-white/90">• Lorem ipsum dolor sit amet consectetur, adipisicing elit. Provident
+                        perferendis, rerum esse sit quae inventore!.</p>
+                    <p class="text-white/90">• Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatibus,
+                        fuga?</p>
+                    <p class="text-white/90">• Lorem ipsum dolor sit amet..</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="Privacypopup"
+        class="fixed inset-0 min-h-screen bg-[#205392] bg-opacity-95 z-[9999] hidden flex flex-col font-inter">
+        <div class="privacyPopup-child w-[80%] m-auto h-full flex flex-col">
+            <div class="w-full flex flex-start justify-between py-8 px-8">
+                <h2 class="text-white text-2xl font-black font-inter">Privacy Policy</h2>
+                <button onclick="closePrivacyPopup();" class="text-white text-5xl font-bold z-10">&times;</button>
+            </div>
+            <div class="flex-1 overflow-y-auto px-8">
+                <div class="max-w-4xl w-full h-full text-white space-y-4">
+                    <!-- Content remains the same -->
+                    <p class="text-white/90">• Lorem ipsum dolor sit amet consectetur adipisicing elit. Et, totam.</p>
+                    <p class="text-white/90">• Lorem ipsum, dolor sit amet consectetur adipisicing elit. Cupiditate
+                        dolorem quia ad! Cumque, odio porro.</p>
+                    <p class="text-white/90">• Lorem ipsum, dolor sit amet consectetur adipisicing elit. Cumque, omnis.
+                    </p>
+                    <p class="text-white/90">• Lorem ipsum dolor sit amet consectetur, adipisicing elit. Unde, velit.
+                        Culpa nulla nobis voluptates repudiandae!</p>
+                    <p class="text-white/90">• Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat,
+                        aperiam.</p>
+                    <p class="text-white/90">• Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatem
+                        veniam culpa eligendi tempora consequuntur quaerat?</p>
+                    <p class="text-white/90">• Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora,
+                        pariatur?</p>
+                    <p class="text-white/90">• Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nesciunt,
+                        debitis beatae hic voluptate distinctio asperiores!</p>
+                    <p class="text-white/90">• Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolor autem
+                        nesciunt enim nam illum similique.</p>
+                    <p class="text-white/90">• Lorem ipsum dolor sit amet consectetur, adipisicing elit. Provident
+                        perferendis, rerum esse sit quae inventore!.</p>
+                    <p class="text-white/90">• Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatibus,
+                        fuga?</p>
+                    <p class="text-white/90">• Lorem ipsum dolor sit amet..</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="Contactpopup"
+        class="fixed inset-0 min-h-screen bg-[#205392] bg-opacity-95 z-[9999] hidden flex flex-col font-inter">
+        <div class="ContactPopup-child w-[80%] m-auto h-full flex flex-col">
+            <div class="w-full flex flex-start justify-between py-8 px-8">
+                <h2 class="text-white text-2xl font-black font-inter">Contact Us</h2>
+                <button onclick="closeContactPopup();" class="text-white text-5xl font-bold z-10">&times;</button>
+            </div>
+            <div class="flex-1 overflow-y-auto px-8">
+                <div class="max-w-4xl w-full text-white space-y-3 text-black">
+                    <!-- Content remains the same -->
+                    <p class="text-white/90">• Location : 3 Algeria Street, 10th District, Maadi, Cairo</p>
+                    <p class="text-white/90">•Main Phone : +20225187733 </p>
+                    <p class="text-white/90">•Mobile number : +201126612666 </p>
+                    <p class="text-white/90">• Email : contactus@errcsf.org </p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update only the Rules & Regulations link in the footer -->
+
+    <div id="NewsPopup"
+        class="fixed inset-0 min-h-screen bg-[#205392] bg-opacity-95 z-[9999] hidden flex flex-col font-inter">
+        <div class="NewsPopup-child w-[80%] m-auto h-full flex flex-col">
+            <div class="w-full flex flex-start justify-between py-8 px-8">
+                <h2 class="text-white text-2xl font-black font-inter">News</h2>
+                <button onclick="closeNewsPopup();" class="text-white text-5xl font-bold z-10">&times;</button>
+            </div>
+            <div class="flex-1 overflow-y-auto px-8">
+                <div class="max-w-4xl w-full h-full text-white space-y-8 py-8">
+                    <!-- News Item 1 -->
+                    <div class="space-y-2">
+                        <p class="text-white/90 text-sm">23 Feb 2025</p>
+                        <h3 class="text-white font-semibold">Upcoming event</h3>
+                        <p class="text-white/90">• Striving to achieve the Federation's objectives and refraining from
+                            actions or practices that may negatively impact its identity or damage its reputation.</p>
+                        <div class="grid grid-cols-2 gap-4 mt-4">
+                            <img src="images/newsPopUp-left.png" alt="Event image 1"
+                                class="w-full h-48 object-cover rounded">
+                            <img src="images/newsPopUp-rigth.png" alt="Event image 2"
+                                class="w-full h-48 object-cover rounded">
+                        </div>
+                    </div>
+                    <!-- News Item 2 -->
+                    <div class="space-y-2">
+                        <p class="text-white/90 text-sm">23 Feb 2025</p>
+                        <h3 class="text-white font-semibold">Upcoming event</h3>
+                        <p class="text-white/90">• Striving to achieve the Federation's objectives and refraining from
+                            actions or practices that may negatively impact its identity or damage its reputation.</p>
+                    </div>
+                    <!-- News Item 3 -->
+                    <div class="space-y-2">
+                        <p class="text-white/90 text-sm">23 Feb 2025</p>
+                        <h3 class="text-white font-semibold">Upcoming event</h3>
+                        <p class="text-white/90">• Striving to achieve the Federation's objectives and refraining from
+                            actions or practices that may negatively impact its identity or damage its reputation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- For the Videos button -->
+
+
+    <!-- </div>
+    </div>
+    </div>
+    </section> -->
+    <!-- Footer Section -->
+    <footer class="bg-[#205392] text-white py-6 px-4 md:px-8 lg:px-20">
+
+        <div class="container mx-auto px-2 md:px-4">
+            <!-- White Line Divider -->
+            <div class="w-full h-[4px] bg-white my-4 md:my-8"></div>
+
+            <div class="flex flex-col lg:flex-row justify-between gap-8 overflow-hidden  px-2 lg:px-12">
+                <!-- Contact Form - Now first on mobile -->
+                <div class="footerContactForm order-first lg:order-2 flex flex-col w-full lg:w-72">
+                    <h3 class="font-light  mb-4">Send To Us:</h3>
+                    <form id="contactForm" class="flex flex-col space-y-4">
+                        <input type="text" id="subject" placeholder="Enter Subject"
+                            class="w-full p-2 bg-white/10 rounded placeholder-white font-light" required>
+                        <textarea id="message" rows="3" placeholder="Enter Message"
+                            class="w-full py-2 px-2 bg-white/10 rounded placeholder-white font-light"
+                            style="resize: none;" required></textarea>
+                        <button type="submit" class="w-full bg-blue-600 p-2 rounded hover:bg-blue-700">Send</button>
+                    </form>
+                </div>
+                <!-- Navigation Links - Second on mobile -->
+                <div class="font-light flex flex-col justify-evenly gap-2 lg:gap-0">
+                    <a href="#" class="block hover:text-gray-300">Home</a>
+                    <a href="#about-us" class="block hover:text-gray-300">About us</a>
+                    <a href="#activities" class="block hover:text-gray-300">Activities</a>
+                    <a href="#" class="block hover:text-gray-300">Competitions</a>
+                    <a href="#membership" class="block hover:text-gray-300">Subscription</a>
+                </div>
+
+                <div class="font-light flex flex-col justify-evenly gap-2 lg:gap-0">
+                    <a onclick="showNewsPopup();" class="block hover:text-gray-300 cursor-pointer">News</a>
+                    <a onclick="showRulesPopup();" class="block hover:text-gray-300 cursor-pointer">Rules &
+                        Regulations</a>
+                    <a onclick="showTermsPopup();" class="block hover:text-gray-300 cursor-pointer">Terms &
+                        Conditions</a>
+                    <a onclick="showPrivacyPopup();" class="block hover:text-gray-300 cursor-pointer">Privacy
+                        Policy</a>
+                    <a onclick="showContactPopup();" class="block hover:text-gray-300 cursor-pointer">Contact
+                        Us</a>
+                </div>
+
+
+
+                <!-- Social Media - Last on mobile -->
+                <div class="order-3 flex flex-col w-full items-center lg:items-start lg:w-auto">
+                    <h3 class="font-light mb-4">Our Social Media</h3>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="https://www.facebook.com/profile.php?id=61573126655588"
+                            class="w-10 h-10 bg-white rounded-[5px] flex items-center justify-center">
+                            <i class="fab fa-facebook-f fa-xl text-[#205392]"></i>
+                        </a>
+                        <a href="http://www.youtube.com/@ERRCSF"
+                            class="w-10 h-10 bg-white rounded-[5px]  flex items-center justify-center">
+                            <i class="fab fa-youtube fa-xl text-[#205392]"></i>
+                        </a>
+                        <a href="https://wa.link/zzpof0"
+                            class="w-10 h-10 bg-white rounded-[5px] flex items-center justify-center">
+                            <i class="fab fa-whatsapp fa-2x text-[#205392]"></i>
+                        </a>
+                        <a href="https://www.instagram.com/errcsf/"
+                            class="w-10 h-10 bg-white rounded-[5px] flex items-center justify-center">
+                            <i class="fab fa-instagram fa-2x text-[#205392]"></i>
+                        </a>
+                    </div>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="https://x.com/EGRRCSF"
+                            class="w-10 h-10 bg-white rounded-[5px] flex items-center justify-center">
+                            <i class="fab fa-x-twitter fa-2x text-[#205392]"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/errcsf?lipi=urn:li:page:d_flagship3_profile_view_base_contact_details;xoec25yzSC6SodA9CO9WUQ=="
+                            class="w-10 h-10 bg-white rounded-[5px] flex items-center justify-center">
+                            <i class="fab fa-linkedin-in fa-2x text-[#205392]"></i>
+                        </a>
+                        <a href="https://www.tiktok.com\@errcsf"
+                            class="w-10 h-10 bg-white rounded-[5px] flex items-center justify-center">
+                            <i class="fab fa-tiktok fa-2x text-[#205392]"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- Copyright - Moved outside the columns but inside container -->
+
+            </div>
+
+        </div>
+        <div class="container mx-auto flex justify-center md:justify-end mt-8">
+            <p class="text-sm text-gray-300 text-center md:text-right px-4">
+                Copyrights 2023. Egyptian Robotics & RC Sports Federation. All Rights Reserved.
+            </p>
+        </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="module" src="fireBaseConfig.js"></script>
+    <script type="module">
+        import { submitForm } from './fireBaseConfig.js';
+        import { logout } from './fireBaseConfig.js';
+        document.getElementById('logoutTitle').addEventListener('click', () => logout());
+        document.getElementById('logoutTitle2').addEventListener('click', () => logout());
+        document.getElementById('registerButton').addEventListener('click', () => submitForm('register'));
+        document.getElementById('loginButton').addEventListener('click', () => submitForm('login'));
+    </script>
+</body>
